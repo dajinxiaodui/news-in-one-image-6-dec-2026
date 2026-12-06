@@ -237,7 +237,11 @@ class Canvas:
         for ch in string:
             glyph = FONT.get(ch)
             if glyph is None:
-                raise KeyError("no glyph for character %r" % ch)
+                # Unknown character (e.g. an en dash or curly quote from an
+                # edited story): skip it as a blank advance instead of
+                # crashing the whole run and producing no image.
+                cx += 6 * s
+                continue
             for row_i, row in enumerate(glyph):
                 for col_i, bit in enumerate(row):
                     if bit == "#":
